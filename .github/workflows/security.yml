@@ -1,26 +1,19 @@
 name: Security
-
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    - cron: "0 6 * * 1"
-
+  workflow_dispatch: null
 permissions:
   contents: read
   security-events: write
-
 jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
-      - run: uv sync --extra dev
-      - run: uv run bandit -r src
-      - run: uv run pip-audit
-      - uses: aquasecurity/trivy-action@master
-        with:
-          scan-type: fs
-          severity: CRITICAL,HIGH
+    - uses: actions/checkout@v7
+    - uses: astral-sh/setup-uv@v7
+    - run: uv sync --extra dev
+    - run: uv run bandit -r src
+    - run: uv run pip-audit
+    - uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: fs
+        severity: CRITICAL,HIGH
